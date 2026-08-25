@@ -1446,10 +1446,8 @@ def disable_expired_clouds(config):
 if __name__ == '__main__':
 
     process_ids = {
-    #    'scheduler': main,
         'scheduler': [main, 'select distinct group_name from csv2_groups;'],
         'idle_vms': check_view_idle_vms,
-    #    'vm_termination': vm_termination,
         'vm_termination': [vm_termination, 'select distinct group_name,cloud_name from csv2_clouds;'],
         'slot_auditor': vm_slot_auditor,
     }

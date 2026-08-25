@@ -225,3 +225,52 @@ def expand_failure_dict(config, cloud_table, cloud_type, data_type, failure_dict
         else:
             rows.append(row)
     return rows
+
+
+def process_job_dict(job_dict, classad_obj):
+    """
+    Process Requirements and Request* attributes in job_dict.
+
+    Requirements is flattened and converted to a string.
+    Any key beginning with "Request" is flattened/evaluated.
+
+    job_dict is modified in place and also returned.
+    """
+
+    if "Requirements" in job_dict:
+        requirements_expr = classad_obj.flatten(
+            classad_obj.lookup("Requirements")
+        )
+        job_dict["Requirements"] = str(requirements_expr)
+
+    # Process all Request* attributes
+    for key in job_dict:
+        if not key.startswith("Request"):
+            continue
+
+        try:
+            atr_expr = classad_obj.flatten(
+                classad_obj.lookup(key)
+            )
+
+            if isinstance(atr_expr, int):
+                job_dict[key] = atr_expr
+                logging.debug("%s exprTree was an int", key)
+
+            elif isinstance(job_dict[key], int):
+                logging.debug("%s in job_dict was an int", key)
+
+            else:
+                job_dict[key] = atr_expr.eval()
+                logging.debug("%s exprTree had to be evaluated", key)
+
+        except Exception as exc:
+            # Leave the original value unchanged if the expression
+            # cannot be flattened/evaluated.
+            logging.debug(
+                "Could not process %s: %s",
+                key,
+                exc
+            )
+
+    return job_dict

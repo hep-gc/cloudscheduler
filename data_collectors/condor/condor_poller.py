@@ -21,7 +21,8 @@ from cloudscheduler.lib.poller_functions import \
     inventory_test_and_set_item_hash, \
     start_cycle, \
     wait_cycle, \
-    log_heartbeat_message
+    log_heartbeat_message, \
+    process_job_dict
 from cloudscheduler.lib.ProcessMonitor import ProcessMonitor, check_pid, terminate
 from cloudscheduler.lib.watchdog_utils import watchdog_send_heartbeat
 
@@ -780,6 +781,7 @@ def job_poller():
                                 job_dict['RequestCpus'] = cpu_expr.eval()
 
 
+                        job_dict =  process_job_dict(job_dict, job_ad)
                         # Parse group_name out of requirements
                         try:
                             #pattern = '(group_name is ")(.*?)(")'
