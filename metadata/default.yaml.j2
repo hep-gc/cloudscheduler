@@ -2,21 +2,28 @@
 merge_type: 'list(append)+dict(recurse_array)+str()'                                                                                                                
 #### DO NOT EDIT - CHANGES WILL BE OVER_WRITTEN ####                                                                                                                
 
-write_files:                                                                                                                                                        
+write_files:   
+# Enable this section to use the token from the condor poller to authenticate worker nodes
+#-   encoding: gzip
+#    content: !!binary |
+#        {{cs_condor_token}}
+#    owner: root:root
+#    path: /etc/condor/tokens.d/condor-token
+#    permissions: '0400'
 -   content: |                                                                                                                                                      
         {{cs_cloud_type}}                                                                                                                                           
     owner: root:root                                                                                                                                                
-    permissions: 0644
+    permissions: '0644'
     path: /var/lib/cloud_type
 -   content: |
         {{cs_condor_host}}
     owner: root:root
-    permissions: 0644
+    permissions: '0644'
     path: /etc/condor/central_manager
 -   content: |                                                                                                                                                      
         {{cs_cloud_name}}                                                                                                                                           
     owner: root:root                                                                                                                                                
-    permissions: 0644                                                                                                                                               
+    permissions: '0644'
     path: /var/lib/cloud_name                                                                                                                                       
 -   content: |                                                                                                                                                      
         # Local config for Cloud Scheduler
