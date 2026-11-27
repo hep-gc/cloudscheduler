@@ -756,6 +756,30 @@ def job_poller():
                                 #need to tighten this exception but basically if the memory isnt an expression this isn't going to work 
                                 #it might be better to instead check the data type in the dictionary then base execution off that than to depends on error handling 
                               pass
+                        if "RequestDisk" in job_dict:
+                            disk_expr = ca1.flatten(ca1.lookup("RequestDisk"))
+                            if isinstance(disk_expr, int):
+                                job_dict['RequestDisk'] = disk_expr
+                                logging.debug("RequestDisk exprTree was an int")
+                            elif isinstance(job_dict['RequestDisk'], int):
+                                logging.debug("RequestDisk in job_dict was an int")
+                                pass
+                            else:
+                                job_dict['RequestDisk'] = disk_expr.eval()
+                                logging.debug("RequestDisk exprTree had to be evaluated")
+
+                        if "RequestCpus" in job_dict:
+                            cpu_expr = ca1.flatten(ca1.lookup("RequestCpus"))
+                            if isinstance(cpu_expr, int):
+                                job_dict['RequestCpus'] = cpu_expr
+                                logging.debug("RequestCpus exprTree was an int")
+                            elif isinstance(job_dict['RequestCpus'], int):
+                                logging.debug("RequestCpus in job_dict was an int")
+                                pass
+                            else:
+                                job_dict['RequestCpus'] = cpu_expr.eval()
+
+
                         # Parse group_name out of requirements
                         try:
                             #pattern = '(group_name is ")(.*?)(")'
