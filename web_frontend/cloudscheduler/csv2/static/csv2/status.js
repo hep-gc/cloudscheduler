@@ -1038,7 +1038,7 @@ function downloadPlot() {
     document.getElementById("download-plot").classList.remove("selected");
     document.getElementById("myResolutionDropdown").classList.toggle("show");
 
-    Plotly.downloadImage('plotly-TS', {format: 'png', width: width, height: height, filename: 'newplot'});
+    Plotly.downloadImage('plotly-TS', {format: 'svg', width: width, height: height, filename: 'newplot'});
 }
 
 /* Plot Object*/
